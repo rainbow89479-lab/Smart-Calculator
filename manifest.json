@@ -1,0 +1,9 @@
+{
+  "name": "Smart Calculator – All in One",
+  "short_name": "Smart Calc",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f4f5fb",
+  "theme_color": "#17152b",
+  "icons": []
+}
