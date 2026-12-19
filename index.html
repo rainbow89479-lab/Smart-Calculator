@@ -1,58 +1,223 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#17152b"><meta name="description" content="Smart Calculator - all-in-one calculator">
-<link rel="manifest" href="manifest.json"><title>Smart Calculator – All in One</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#17152b">
+<meta name="description" content="Smart Calculator - all-in-one calculator">
+<link rel="manifest" href="manifest.json">
+<title>Smart Calculator – All in One</title>
 <style>
 :root{--bg:#f4f5fb;--panel:#fff;--text:#17172a;--muted:#72738a;--accent:#7357ed;--line:#e7e7f0;--soft:#f0edff;--danger:#d9485f}
 [data-theme=dark]{--bg:#10101a;--panel:#1b1b2a;--text:#f4f3ff;--muted:#a7a6bd;--accent:#a18aff;--line:#303044;--soft:#292342;--danger:#ff7186}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
 header{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--line);padding:14px max(16px,calc((100% - 1050px)/2));display:flex;align-items:center;justify-content:space-between;gap:10px}
-.brand{font-weight:850;font-size:19px}.brand span{color:var(--accent)}button,input,select{font:inherit}button{cursor:pointer;border:0;border-radius:12px;padding:10px 13px;background:var(--soft);color:var(--text)}button.primary{background:var(--accent);color:white}button:active{transform:scale(.98)}
-.wrap{max-width:1050px;margin:auto;padding:18px 14px 40px}.hero{margin:5px 0 18px}.hero h1{font-size:clamp(23px,4vw,32px);margin:0 0 4px}.muted{color:var(--muted)}
-.tabs{display:flex;gap:8px;overflow:auto;padding:3px 0 13px}.tab{white-space:nowrap;border:1px solid var(--line);background:var(--panel)}.tab.active{background:var(--accent);color:white;border-color:var(--accent)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:13px}.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 5px 18px #15153508}.card h2{font-size:17px;margin:0 0 12px}.field{display:grid;gap:5px;margin:9px 0}.field label{font-size:13px;color:var(--muted)}input,select{width:100%;border:1px solid var(--line);background:var(--bg);color:var(--text);border-radius:10px;padding:11px;min-width:0}.result{font-size:21px;font-weight:800;color:var(--accent);overflow-wrap:anywhere;margin-top:12px}.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}.keypad{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}.keypad button{font-size:18px;padding:14px 4px;background:var(--bg);border:1px solid var(--line)}.keypad .op{color:var(--accent);font-weight:750}.keypad .equal{background:var(--accent);color:white}.display{width:100%;font-size:27px;font-weight:700;text-align:right;padding:16px}.list{padding-left:18px}.list li{padding:6px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.small{font-size:12px}.hidden{display:none!important}.actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}.pill{font-size:12px;color:var(--accent);background:var(--soft);padding:4px 8px;border-radius:30px}
+.brand{font-weight:850;font-size:19px}.brand span{color:var(--accent)}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer;border:0;border-radius:12px;padding:10px 13px;background:var(--soft);color:var(--text)}
+button.primary{background:var(--accent);color:white}
+button:disabled{opacity:.5;cursor:not-allowed}
+button:active{transform:scale(.98)}
+.wrap{max-width:1050px;margin:auto;padding:18px 14px 40px}
+.hero{margin:5px 0 18px}.hero h1{font-size:clamp(23px,4vw,32px);margin:0 0 4px}
+.muted{color:var(--muted)}
+.tabs{display:flex;gap:8px;overflow:auto;padding:3px 0 13px}
+.tab{white-space:nowrap;border:1px solid var(--line);background:var(--panel)}
+.tab.active{background:var(--accent);color:white;border-color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:13px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 5px 18px #15153508}
+.card h2{font-size:17px;margin:0 0 12px}
+.field{display:grid;gap:5px;margin:9px 0}
+.field label{font-size:13px;color:var(--muted)}
+input,select,textarea{width:100%;border:1px solid var(--line);background:var(--bg);color:var(--text);border-radius:10px;padding:11px;min-width:0}
+.result{font-size:21px;font-weight:800;color:var(--accent);overflow-wrap:anywhere;margin-top:12px}
+.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}
+.keypad{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.keypad button{font-size:18px;padding:14px 4px;background:var(--bg);border:1px solid var(--line)}
+.keypad .op{color:var(--accent);font-weight:750}
+.keypad .equal{background:var(--accent);color:white}
+.display{width:100%;font-size:27px;font-weight:700;text-align:right;padding:16px}
+.list{padding-left:18px}.list li{padding:6px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.small{font-size:12px}.hidden{display:none!important}
+.actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.pill{font-size:12px;color:var(--accent);background:var(--soft);padding:4px 8px;border-radius:30px}
 footer{text-align:center;color:var(--muted);font-size:12px;padding:22px 0}
-</style></head>
+
+/* AI ASSISTANT */
+.ai-card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px}
+.ai-messages{height: min(55vh,520px);min-height:280px;overflow-y:auto;display:flex;flex-direction:column;gap:12px;padding:10px 2px}
+.ai-msg{max-width:88%;padding:11px 13px;border-radius:15px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55}
+.ai-msg.user{align-self:flex-end;background:var(--accent);color:white;border-bottom-right-radius:4px}
+.ai-msg.bot{align-self:flex-start;background:var(--soft);color:var(--text);border-bottom-left-radius:4px}
+.ai-msg .msg-actions{display:flex;gap:6px;margin-top:8px}
+.ai-msg .msg-actions button{font-size:12px;padding:6px 9px}
+.ai-input-area{border-top:1px solid var(--line);padding-top:12px}
+.ai-input-area textarea{resize:vertical;min-height:48px;max-height:130px}
+.ai-status{font-size:12px;color:var(--muted);padding:7px 2px;min-height:26px}
+.ai-welcome{text-align:center;padding:25px 10px;color:var(--muted)}
+.ai-welcome strong{display:block;font-size:21px;color:var(--text);margin-bottom:7px}
+.ai-tools{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0}
+@media(max-width:480px){.ai-msg{max-width:94%}.ai-messages{height:55vh}}
+</style>
+</head>
 <body>
-<header><div class="brand">✦ Smart <span>Calculator</span></div><div class="row" style="flex:0 0 auto"><button id="langBtn">हिंदी</button><button id="themeBtn" aria-label="Toggle theme">☾</button></div></header>
+<header>
+<div class="brand">✦ Smart <span>Calculator</span></div>
+<div class="row" style="flex:0 0 auto">
+<button id="langBtn">हिंदी</button>
+<button id="themeBtn" aria-label="Toggle theme">☾</button>
+</div>
+</header>
+
 <main class="wrap">
-<section class="hero"><h1 id="headline">All-in-One Smart Calculator</h1><div class="muted" id="subhead">Everyday maths, money tools and converters in one place.</div></section>
+<section class="hero">
+<h1 id="headline">All-in-One Smart Calculator</h1>
+<div class="muted" id="subhead">Everyday maths, money tools and converters in one place.</div>
+</section>
 <nav class="tabs" id="tabs"></nav>
 <section id="content"></section>
 <footer>Smart Calculator • Calculations run on your device. Financial results are estimates, not financial advice.</footer>
 </main>
+
 <script>
 const $=s=>document.querySelector(s);
-const state={lang:'en',theme:localStorage.theme||'light',tab:'basic',history:JSON.parse(localStorage.calcHistory||'[]'),favs:JSON.parse(localStorage.calcFavs||'[]')};
+
+const AI_URL="https://smartcalculatorai.rainbow89479.workers.dev/";
+
+const state={
+lang:'en',
+theme:localStorage.theme||'light',
+tab:'basic',
+history:JSON.parse(localStorage.calcHistory||'[]'),
+favs:JSON.parse(localStorage.calcFavs||'[]'),
+aiMessages:JSON.parse(localStorage.aiMessages||'[]'),
+aiBusy:false,
+aiController:null,
+aiRecognition:null
+};
+
 const tr=(en,hi)=>state.lang==='hi'?hi:en;
-const tabs=[['basic','Calculator','कैलकुलेटर'],['finance','Finance','फाइनेंस'],['daily','Daily Life','रोज़मर्रा'],['convert','Converter','कन्वर्टर'],['extras','Smart Tools','स्मार्ट टूल्स'],['history','History','हिस्ट्री']];
-function save(){localStorage.calcHistory=JSON.stringify(state.history.slice(0,100));localStorage.calcFavs=JSON.stringify(state.favs)}
-function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function field(id,label,val='',type='number',step='any'){return `<div class="field"><label for="${id}">${label}</label><input id="${id}" type="${type}" ${type==='number'?`step="${step}"`:''} value="${val}"></div>`}
-function card(title,body){return `<article class="card"><h2>${title}</h2>${body}</article>`}
-function num(id){const n=Number($('#'+id)?.value);if(!Number.isFinite(n))throw Error('Please enter valid numbers');return n}
-function fmt(n){return Number.isFinite(n)?new Intl.NumberFormat(undefined,{maximumFractionDigits:8}).format(n):'—'}
-function out(id,n,extra=''){const el=$('#'+id);if(el)el.innerHTML=`<div class="result">${esc(fmt(n))}</div>${extra}`}
-function record(expr,result){state.history.unshift({expr,result,at:new Date().toLocaleString()});state.history=state.history.slice(0,100);save()}
-function setTab(t){state.tab=t;render()}
-function renderTabs(){$('#tabs').innerHTML=tabs.map(([id,en,hi])=>`<button class="tab ${state.tab===id?'active':''}" data-tab="${id}">${tr(en,hi)}</button>`).join('');$('#tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>setTab(b.dataset.tab))}
-function render(){renderTabs();let c=$('#content');c.innerHTML=state.tab==='basic'?basic():state.tab==='finance'?finance():state.tab==='daily'?daily():state.tab==='convert'?convert():state.tab==='extras'?extras():historyView();wire()}
-function basic(){return card(tr('Calculator','कैलकुलेटर'),`<input class="display" id="display" value="0" inputmode="decimal" aria-label="Calculation" />
-<div class="actions"><button id="copy">Copy</button><button id="speakResult">🔊 Speak</button><button id="favExpr">☆ Save</button></div>
+
+const tabs=[
+['basic','Calculator','कैलकुलेटर'],
+['finance','Finance','फाइनेंस'],
+['daily','Daily Life','रोज़मर्रा'],
+['convert','Converter','कन्वर्टर'],
+['extras','Smart Tools','स्मार्ट टूल्स'],
+['assistant','AI Assistant','AI असिस्टेंट'],
+['history','History','हिस्ट्री']
+];
+
+function save(){
+localStorage.calcHistory=JSON.stringify(state.history.slice(0,100));
+localStorage.calcFavs=JSON.stringify(state.favs);
+localStorage.aiMessages=JSON.stringify(state.aiMessages.slice(-100));
+}
+
+function esc(s){
+return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function field(id,label,val='',type='number',step='any'){
+return `<div class="field"><label for="${id}">${label}</label><input id="${id}" type="${type}" ${type==='number'?`step="${step}"`:''} value="${val}"></div>`;
+}
+
+function card(title,body){
+return `<article class="card"><h2>${title}</h2>${body}</article>`;
+}
+
+function num(id){
+const n=Number($('#'+id)?.value);
+if(!Number.isFinite(n))throw Error('Please enter valid numbers');
+return n;
+}
+
+function fmt(n){
+return Number.isFinite(n)?new Intl.NumberFormat(undefined,{maximumFractionDigits:8}).format(n):'—';
+}
+
+function out(id,n,extra=''){
+const el=$('#'+id);
+if(el)el.innerHTML=`<div class="result">${esc(fmt(n))}</div>${extra}`;
+}
+
+function record(expr,result){
+state.history.unshift({expr,result,at:new Date().toLocaleString()});
+state.history=state.history.slice(0,100);
+save();
+}
+
+function setTab(t){
+if(state.aiRecognition){try{state.aiRecognition.stop()}catch(e){}state.aiRecognition=null}
+state.tab=t;
+render();
+}
+
+function renderTabs(){
+$('#tabs').innerHTML=tabs.map(([id,en,hi])=>`<button class="tab ${state.tab===id?'active':''}" data-tab="${id}">${tr(en,hi)}</button>`).join('');
+$('#tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
+}
+
+function render(){
+renderTabs();
+let c=$('#content');
+c.innerHTML=
+state.tab==='basic'?basic():
+state.tab==='finance'?finance():
+state.tab==='daily'?daily():
+state.tab==='convert'?convert():
+state.tab==='extras'?extras():
+state.tab==='assistant'?assistant():
+historyView();
+wire();
+}
+
+function basic(){
+return card(tr('Calculator','कैलकुलेटर'),`
+<input class="display" id="display" value="0" inputmode="decimal" aria-label="Calculation"/>
+<div class="actions">
+<button id="copy">Copy</button>
+<button id="speakResult">🔊 Speak</button>
+<button id="favExpr">☆ Save</button>
+</div>
 <div class="keypad">${['AC','⌫','(',')','7','8','9','÷','4','5','6','×','1','2','3','−','0','.','%','+','√','x²','sin','cos','tan','log','ln','π','='].map(k=>`<button class="${'+−×÷='.includes(k)?'op ':''}${k==='='?'equal':''}" data-key="${k}">${k}</button>`).join('')}</div>
-<div class="muted small" style="margin-top:10px">${tr('Tip: use parentheses. % means divide by 100.','टिप: ब्रैकेट का उपयोग करें। % का अर्थ 100 से भाग है।')}</div>`)}
-function calculate(s){if(!s.trim())return 0;let x=s.replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-').replace(/π/g,'Math.PI').replace(/√\s*\(/g,'Math.sqrt(').replace(/√\s*(\d+(\.\d+)?)/g,'Math.sqrt($1)').replace(/(\d+(?:\.\d+)?)%/g,'($1/100)').replace(/\^/g,'**').replace(/\bsin\(/g,'Math.sin(').replace(/\bcos\(/g,'Math.cos(').replace(/\btan\(/g,'Math.tan(').replace(/\blog\(/g,'Math.log10(').replace(/\bln\(/g,'Math.log(');if(!/^[0-9+\-*/().\sA-Za-z]*$/.test(x)||/(?:constructor|window|document|alert|prompt|fetch|eval|Function)/i.test(x))throw Error('Invalid expression');const v=Function('"use strict";return ('+x+')')();if(!Number.isFinite(v))throw Error('Cannot calculate');return v}
-function finance(){return `<div class="grid">
+<div class="muted small" style="margin-top:10px">${tr('Tip: use parentheses. % means divide by 100.','टिप: ब्रैकेट का उपयोग करें। % का अर्थ 100 से भाग है।')}</div>
+`);
+}
+
+function calculate(s){
+if(!s.trim())return 0;
+let x=s.replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-')
+.replace(/π/g,'Math.PI')
+.replace(/√\s*\(/g,'Math.sqrt(')
+.replace(/√\s*(\d+(\.\d+)?)/g,'Math.sqrt($1)')
+.replace(/(\d+(?:\.\d+)?)%/g,'($1/100)')
+.replace(/\^/g,'**')
+.replace(/\bsin\(/g,'Math.sin(')
+.replace(/\bcos\(/g,'Math.cos(')
+.replace(/\btan\(/g,'Math.tan(')
+.replace(/\blog\(/g,'Math.log10(')
+.replace(/\bln\(/g,'Math.log(');
+if(!/^[0-9+\-*/().\sA-Za-z]*$/.test(x)||/(?:constructor|window|document|alert|prompt|fetch|eval|Function)/i.test(x))throw Error('Invalid expression');
+const v=Function('"use strict";return ('+x+')')();
+if(!Number.isFinite(v))throw Error('Cannot calculate');
+return v;
+}
+
+function finance(){
+return `<div class="grid">
 ${card(tr('EMI Calculator','EMI कैलकुलेटर'),field('loan',tr('Loan amount','लोन राशि'),'500000')+field('rate',tr('Annual interest (%)','सालाना ब्याज (%)'),'10')+field('months',tr('Months','महीने'),'60')+`<button class="primary" id="emiBtn">${tr('Calculate EMI','EMI निकालें')}</button><div id="emiOut"></div>`)}
 ${card('GST',field('gstAmt',tr('Amount','राशि'),'1000')+`<div class="field"><label>GST %</label><select id="gstRate"><option>5</option><option>12</option><option selected>18</option><option>28</option></select></div><div class="actions"><button class="primary" id="gstAdd">+ GST</button><button id="gstRemove">− GST</button></div><div id="gstOut"></div>`)}
 ${card(tr('Discount','डिस्काउंट'),field('price',tr('Original price','मूल कीमत'),'2000')+field('discount',tr('Discount (%)','छूट (%)'),'20')+`<button class="primary" id="discountBtn">${tr('Calculate','निकालें')}</button><div id="discountOut"></div>`)}
 ${card('SIP',field('sip',tr('Monthly investment','मासिक निवेश'),'2000')+field('sipRate',tr('Expected annual return (%)','अनुमानित सालाना रिटर्न (%)'),'12')+field('sipYears',tr('Years','वर्ष'),'10')+`<button class="primary" id="sipBtn">${tr('Estimate','अनुमान')}</button><div id="sipOut"></div>`)}
 ${card(tr('Profit & Loss','लाभ और हानि'),field('buy',tr('Cost price','खरीद मूल्य'),'800')+field('sell',tr('Selling price','बिक्री मूल्य'),'1000')+`<button class="primary" id="plBtn">${tr('Calculate','निकालें')}</button><div id="plOut"></div>`)}
 ${card(tr('Salary calculator','सैलरी कैलकुलेटर'),field('annual',tr('Annual salary','सालाना सैलरी'),'600000')+`<button class="primary" id="salaryBtn">${tr('Convert','निकालें')}</button><div id="salaryOut"></div>`)}
-</div>`}
-function daily(){return `<div class="grid">
+</div>`;
+}
+
+function daily(){
+return `<div class="grid">
 ${card(tr('Age Calculator','उम्र कैलकुलेटर'),field('dob',tr('Date of birth','जन्म तारीख'),'','date')+`<button class="primary" id="ageBtn">${tr('Calculate age','उम्र निकालें')}</button><div id="ageOut"></div>`)}
 ${card(tr('Date Difference','तारीखों का अंतर'),field('date1',tr('Start date','शुरुआती तारीख'),'','date')+field('date2',tr('End date','अंतिम तारीख'),'','date')+`<button class="primary" id="dateBtn">${tr('Calculate days','दिन निकालें')}</button><div id="dateOut"></div>`)}
 ${card('BMI',field('weight',tr('Weight (kg)','वजन (kg)'),'65')+field('height',tr('Height (cm)','लंबाई (cm)'),'170')+`<button class="primary" id="bmiBtn">Calculate BMI</button><div id="bmiOut"></div>`)}
@@ -60,59 +225,472 @@ ${card(tr('Split Bill','बिल बाँटें'),field('bill',tr('Total bi
 ${card(tr('Fuel Cost','ईंधन खर्च'),field('distance',tr('Distance (km)','दूरी (km)'),'100')+field('mileage',tr('Mileage (km/l)','माइलेज (km/l)'),'20')+field('fuelPrice',tr('Fuel price per litre','ईंधन कीमत प्रति लीटर'),'100')+`<button class="primary" id="fuelBtn">${tr('Calculate','निकालें')}</button><div id="fuelOut"></div>`)}
 ${card(tr('Electricity estimate','बिजली खर्च अनुमान'),field('units',tr('Units (kWh)','यूनिट (kWh)'),'100')+field('unitRate',tr('Rate per unit','प्रति यूनिट दर'),'7')+field('fixed',tr('Fixed charge','फिक्स्ड चार्ज'),'50')+`<button class="primary" id="electricBtn">${tr('Estimate','अनुमान')}</button><div id="electricOut"></div>`)}
 ${card(tr('Percentage / Marks','प्रतिशत / अंक'),field('obtained',tr('Obtained marks','प्राप्त अंक'),'420')+field('total',tr('Total marks','कुल अंक'),'500')+`<button class="primary" id="percentBtn">${tr('Calculate','निकालें')}</button><div id="percentOut"></div>`)}
-</div>`}
-function convert(){return `<div class="grid">
+</div>`;
+}
+
+function convert(){
+return `<div class="grid">
 ${card(tr('Unit Converter','यूनिट कन्वर्टर'),`<div class="field"><label>${tr('Category','श्रेणी')}</label><select id="unitType"><option value="length">Length</option><option value="weight">Weight</option><option value="temp">Temperature</option><option value="area">Area</option><option value="volume">Volume</option></select></div>${field('unitVal','Value','1')}<div class="row"><select id="unitFrom"></select><select id="unitTo"></select></div><button class="primary" id="unitBtn" style="margin-top:10px">${tr('Convert','बदलें')}</button><div id="unitOut"></div>`)}
 ${card(tr('Currency Converter','मुद्रा कन्वर्टर'),field('moneyVal',tr('Amount','राशि'),'1')+`<div class="row"><select id="currencyFrom"><option>USD</option><option selected>INR</option><option>EUR</option><option>GBP</option><option>AED</option><option>JPY</option></select><select id="currencyTo"><option selected>USD</option><option>INR</option><option>EUR</option><option>GBP</option><option>AED</option><option>JPY</option></select></div><button class="primary" id="currencyBtn" style="margin-top:10px">${tr('Get live estimate','लाइव अनुमान')}</button><div id="currencyOut"></div><p class="muted small">${tr('Internet required. Rates are indicative and supplied by a public rate API.','इंटरनेट जरूरी है। दरें अनुमानित हैं।')}</p>`)}
-</div>`}
-function extras(){return `<div class="grid">
+</div>`;
+}
+
+function extras(){
+return `<div class="grid">
 ${card(tr('Voice Calculator','वॉइस कैलकुलेटर'),`<p class="muted">${tr('Tap and say: “12 plus 5” or “100 divided by 4”.','बोलें: “12 plus 5” या “100 divided by 4”.')}</p><button class="primary" id="voiceBtn">🎙️ ${tr('Start speaking','बोलना शुरू करें')}</button><div id="voiceOut"></div>`)}
 ${card(tr('Photo Maths (OCR)','फोटो से गणित (OCR)'),`<p class="muted">${tr('Choose a clear photo. Text recognition works best with printed numbers. Check the detected expression before calculating.','साफ फोटो चुनें। पहचाने गए सवाल को जाँचकर ही कैलकुलेट करें।')}</p><input id="photo" type="file" accept="image/*"><div id="photoOut"></div><div class="field"><label>${tr('Detected expression (edit if needed)','पहचाना गया सवाल (जरूरत हो तो बदलें)')}</label><input id="ocrExpr" placeholder="12 + 5"></div><button class="primary" id="ocrCalc">${tr('Calculate expression','उत्तर निकालें')}</button><div id="ocrResult"></div>`)}
 ${card(tr('Favorites','पसंदीदा'),`<div id="favList"></div>`)}
 ${card(tr('About / Privacy','ऐप के बारे में'),`<p>${tr('Basic calculations run locally. Currency and photo OCR need internet. Do not enter sensitive personal information.','सामान्य गणना फोन पर होती है। करेंसी और फोटो OCR के लिए इंटरनेट चाहिए। निजी जानकारी न डालें।')}</p><p class="muted small">Version 1.0 • Smart Calculator</p>`)}
-</div>`}
-function historyView(){return card(tr('Calculation History','कैलकुलेशन हिस्ट्री'),`<div class="actions"><button id="clearHistory">${tr('Clear history','हिस्ट्री साफ करें')}</button></div><ol class="list">${state.history.map(h=>`<li><b>${esc(h.expr)} = ${esc(h.result)}</b><div class="muted small">${esc(h.at)}</div></li>`).join('')||tr('No calculations yet.','अभी कोई हिस्ट्री नहीं है।')}</ol>`)}
+</div>`;
+}
+
+/* AI ASSISTANT SCREEN */
+function assistant(){
+let messages=state.aiMessages.map((m,i)=>`
+<div class="ai-msg ${m.role==='user'?'user':'bot'}">
+${esc(m.content)}
+${m.role==='model'?`<div class="msg-actions"><button data-speak="${i}">🔊 ${tr('Speak','सुनें')}</button></div>`:''}
+</div>`).join('');
+
+return `
+<div class="ai-card">
+<h2>✦ ${tr('Smart AI Assistant','स्मार्ट AI असिस्टेंट')}</h2>
+<p class="muted small">${tr('Ask anything in Hindi or English. You can type or speak.','हिंदी या English में कुछ भी पूछें। लिखें या बोलें।')}</p>
+<div class="ai-tools">
+<button id="newChat">＋ ${tr('New chat','नई चैट')}</button>
+<button id="aiSpeakToggle">🔊 ${tr('Voice replies','आवाज़ में जवाब')}</button>
+<button id="aiClear">Clear chat</button>
+</div>
+<div class="ai-messages" id="aiMessages">
+${messages||`<div class="ai-welcome"><strong>नमस्ते! 👋</strong>${tr('I am your AI assistant. Ask me anything!','मैं आपका AI असिस्टेंट हूँ। मुझसे कुछ भी पूछिए!')}<p class="small">${tr('Study • Business • Maths • Science • General Knowledge','पढ़ाई • बिजनेस • गणित • विज्ञान • सामान्य ज्ञान')}</p></div>`}
+</div>
+<div class="ai-status" id="aiStatus">${tr('Ready to help.','मदद के लिए तैयार हूँ।')}</div>
+<div class="ai-input-area">
+<textarea id="aiInput" rows="2" placeholder="${tr('Type your question here...','अपना सवाल यहाँ लिखें...')}"></textarea>
+<div class="actions">
+<button class="primary" id="aiSend">➤ ${tr('Send','भेजें')}</button>
+<button id="aiMic">🎙️ ${tr('Speak','बोलें')}</button>
+<button id="aiStop" disabled>■ ${tr('Stop','रोकें')}</button>
+</div>
+</div>
+</div>`;
+}
+
+function historyView(){
+return card(tr('Calculation History','कैलकुलेशन हिस्ट्री'),`<div class="actions"><button id="clearHistory">${tr('Clear history','हिस्ट्री साफ करें')}</button></div><ol class="list">${state.history.map(h=>`<li><b>${esc(h.expr)} = ${esc(h.result)}</b><div class="muted small">${esc(h.at)}</div></li>`).join('')||tr('No calculations yet.','अभी कोई हिस्ट्री नहीं है।')}</ol>`);
+}
+
 function wire(){
-const on=(id,fn)=>{const e=$('#'+id);if(e)e.onclick=()=>{try{fn()}catch(err){alert(err.message||'Something went wrong')}}};
+const on=(id,fn)=>{
+const e=$('#'+id);
+if(e)e.onclick=()=>{try{fn()}catch(err){alert(err.message||'Something went wrong')}};
+};
+
 if(state.tab==='basic'){
-let d=$('#display');document.querySelectorAll('[data-key]').forEach(b=>b.onclick=()=>{let k=b.dataset.key;if(k==='AC')d.value='0';else if(k==='⌫')d.value=d.value.length>1?d.value.slice(0,-1):'0';else if(k==='='){try{let v=calculate(d.value);record(d.value,fmt(v));d.value=String(v)}catch(e){alert(e.message)}}else if(k==='√')d.value+='√(';else if(['sin','cos','tan','log','ln'].includes(k))d.value+=k+'(';else if(k==='x²')d.value='('+d.value+')^2';else d.value=d.value==='0'&&/[0-9.]/.test(k)?k:d.value+k});
-on('copy',()=>navigator.clipboard?.writeText(d.value));on('speakResult',()=>speak(d.value));on('favExpr',()=>{if(!state.favs.includes(d.value)){state.favs.push(d.value);save();alert('Saved to favorites')}})
+let d=$('#display');
+document.querySelectorAll('[data-key]').forEach(b=>b.onclick=()=>{
+let k=b.dataset.key;
+if(k==='AC')d.value='0';
+else if(k==='⌫')d.value=d.value.length>1?d.value.slice(0,-1):'0';
+else if(k==='='){
+try{let v=calculate(d.value);record(d.value,fmt(v));d.value=String(v)}
+catch(e){alert(e.message)}
 }
+else if(k==='√')d.value+='√(';
+else if(['sin','cos','tan','log','ln'].includes(k))d.value+=k+'(';
+else if(k==='x²')d.value='('+d.value+')^2';
+else d.value=d.value==='0'&&/[0-9.]/.test(k)?k:d.value+k;
+});
+on('copy',()=>navigator.clipboard?.writeText(d.value));
+on('speakResult',()=>speak(d.value));
+on('favExpr',()=>{
+if(!state.favs.includes(d.value)){state.favs.push(d.value);save();alert('Saved to favorites')}
+});
+}
+
 if(state.tab==='finance'){
-on('emiBtn',()=>{let p=num('loan'),r=num('rate')/1200,n=num('months');if(p<0||n<=0||r<0)throw Error('Check inputs');let m=r===0?p/n:p*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1);out('emiOut',m,`<p class="muted">Total payment: ${fmt(m*n)} • Interest: ${fmt(m*n-p)}</p>`);record('EMI',fmt(m))});
-on('gstAdd',()=>gst(true));on('gstRemove',()=>gst(false));
-on('discountBtn',()=>{let p=num('price'),d=num('discount');if(d<0||d>100)throw Error('Discount must be 0–100');let x=p*(1-d/100);out('discountOut',x,`<p class="muted">You save ${fmt(p-x)}</p>`);record('Discount',fmt(x))});
-on('sipBtn',()=>{let p=num('sip'),r=num('sipRate')/1200,n=num('sipYears')*12;if(p<0||r<0||n<=0)throw Error('Check inputs');let v=r===0?p*n:p*((Math.pow(1+r,n)-1)/r)*(1+r);out('sipOut',v,`<p class="muted">Invested: ${fmt(p*n)} • Estimated gain: ${fmt(v-p*n)}</p>`);record('SIP estimate',fmt(v))});
-on('plBtn',()=>{let b=num('buy'),s=num('sell'),diff=s-b;out('plOut',diff,`<p class="muted">${diff>=0?'Profit':'Loss'} • ${b?fmt(Math.abs(diff)/b*100)+'%':''}</p>`);record('Profit/loss',fmt(diff))});
-on('salaryBtn',()=>{let a=num('annual');out('salaryOut',a/12,`<p class="muted">Weekly: ${fmt(a/52)} • Daily (365 days): ${fmt(a/365)}</p>`);record('Monthly salary estimate',fmt(a/12))});
+on('emiBtn',()=>{
+let p=num('loan'),r=num('rate')/1200,n=num('months');
+if(p<0||n<=0||r<0)throw Error('Check inputs');
+let m=r===0?p/n:p*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1);
+out('emiOut',m,`<p class="muted">Total payment: ${fmt(m*n)} • Interest: ${fmt(m*n-p)}</p>`);
+record('EMI',fmt(m));
+});
+on('gstAdd',()=>gst(true));
+on('gstRemove',()=>gst(false));
+on('discountBtn',()=>{
+let p=num('price'),d=num('discount');
+if(d<0||d>100)throw Error('Discount must be 0–100');
+let x=p*(1-d/100);
+out('discountOut',x,`<p class="muted">You save ${fmt(p-x)}</p>`);
+record('Discount',fmt(x));
+});
+on('sipBtn',()=>{
+let p=num('sip'),r=num('sipRate')/1200,n=num('sipYears')*12;
+if(p<0||r<0||n<=0)throw Error('Check inputs');
+let v=r===0?p*n:p*((Math.pow(1+r,n)-1)/r)*(1+r);
+out('sipOut',v,`<p class="muted">Invested: ${fmt(p*n)} • Estimated gain: ${fmt(v-p*n)}</p>`);
+record('SIP estimate',fmt(v));
+});
+on('plBtn',()=>{
+let b=num('buy'),s=num('sell'),diff=s-b;
+out('plOut',diff,`<p class="muted">${diff>=0?'Profit':'Loss'} • ${b?fmt(Math.abs(diff)/b*100)+'%':''}</p>`);
+record('Profit/loss',fmt(diff));
+});
+on('salaryBtn',()=>{
+let a=num('annual');
+out('salaryOut',a/12,`<p class="muted">Weekly: ${fmt(a/52)} • Daily (365 days): ${fmt(a/365)}</p>`);
+record('Monthly salary estimate',fmt(a/12));
+});
 }
+
 if(state.tab==='daily'){
-on('ageBtn',()=>{let d=new Date($('#dob').value);if(isNaN(d))throw Error('Select date');let now=new Date();if(d>now)throw Error('Birth date cannot be in future');let y=now.getFullYear()-d.getFullYear(),m=now.getMonth()-d.getMonth(),day=now.getDate()-d.getDate();if(day<0){m--;day+=new Date(now.getFullYear(),now.getMonth(),0).getDate()}if(m<0){y--;m+=12}$('#ageOut').innerHTML=`<div class="result">${y} years, ${m} months, ${day} days</div>`;record('Age',`${y}y ${m}m ${day}d`)});
-on('dateBtn',()=>{let a=new Date($('#date1').value),b=new Date($('#date2').value);if(isNaN(a)||isNaN(b))throw Error('Select both dates');let days=Math.round(Math.abs(b-a)/86400000);out('dateOut',days);record('Date difference',days+' days')});
-on('bmiBtn',()=>{let w=num('weight'),h=num('height')/100;if(w<=0||h<=0)throw Error('Enter positive values');let v=w/(h*h);out('bmiOut',v,`<p class="muted">${v<18.5?'Underweight':v<25?'Normal range':v<30?'Overweight':'Obesity range'} • General screening only.</p>`);record('BMI',fmt(v))});
-on('splitBtn',()=>{let b=num('bill'),p=num('people'),t=num('tip');if(p<=0||b<0||t<0)throw Error('Check inputs');let each=b*(1+t/100)/p;out('splitOut',each,'<p class="muted">Per person, including tip</p>');record('Split bill',fmt(each)+' each')});
-on('fuelBtn',()=>{let d=num('distance'),m=num('mileage'),p=num('fuelPrice');if(m<=0||d<0||p<0)throw Error('Check inputs');let v=d/m*p;out('fuelOut',v,`<p class="muted">Fuel needed: ${fmt(d/m)} litres</p>`);record('Fuel cost',fmt(v))});
-on('electricBtn',()=>{let u=num('units'),r=num('unitRate'),f=num('fixed');if(u<0||r<0||f<0)throw Error('Check inputs');let v=u*r+f;out('electricOut',v,'<p class="muted">Before taxes or slab adjustments</p>');record('Electricity estimate',fmt(v))});
-on('percentBtn',()=>{let a=num('obtained'),b=num('total');if(b<=0)throw Error('Total must be greater than zero');let v=a/b*100;out('percentOut',v,'%');record('Percentage',fmt(v)+'%')});
+on('ageBtn',()=>{
+let d=new Date($('#dob').value);
+if(isNaN(d))throw Error('Select date');
+let now=new Date();
+if(d>now)throw Error('Birth date cannot be in future');
+let y=now.getFullYear()-d.getFullYear(),m=now.getMonth()-d.getMonth(),day=now.getDate()-d.getDate();
+if(day<0){m--;day+=new Date(now.getFullYear(),now.getMonth(),0).getDate()}
+if(m<0){y--;m+=12}
+$('#ageOut').innerHTML=`<div class="result">${y} years, ${m} months, ${day} days</div>`;
+record('Age',`${y}y ${m}m ${day}d`);
+});
+on('dateBtn',()=>{
+let a=new Date($('#date1').value),b=new Date($('#date2').value);
+if(isNaN(a)||isNaN(b))throw Error('Select both dates');
+let days=Math.round(Math.abs(b-a)/86400000);
+out('dateOut',days);record('Date difference',days+' days');
+});
+on('bmiBtn',()=>{
+let w=num('weight'),h=num('height')/100;
+if(w<=0||h<=0)throw Error('Enter positive values');
+let v=w/(h*h);
+out('bmiOut',v,`<p class="muted">${v<18.5?'Underweight':v<25?'Normal range':v<30?'Overweight':'Obesity range'} • General screening only.</p>`);
+record('BMI',fmt(v));
+});
+on('splitBtn',()=>{
+let b=num('bill'),p=num('people'),t=num('tip');
+if(p<=0||b<0||t<0)throw Error('Check inputs');
+let each=b*(1+t/100)/p;
+out('splitOut',each,'<p class="muted">Per person, including tip</p>');
+record('Split bill',fmt(each)+' each');
+});
+on('fuelBtn',()=>{
+let d=num('distance'),m=num('mileage'),p=num('fuelPrice');
+if(m<=0||d<0||p<0)throw Error('Check inputs');
+let v=d/m*p;
+out('fuelOut',v,`<p class="muted">Fuel needed: ${fmt(d/m)} litres</p>`);
+record('Fuel cost',fmt(v));
+});
+on('electricBtn',()=>{
+let u=num('units'),r=num('unitRate'),f=num('fixed');
+if(u<0||r<0||f<0)throw Error('Check inputs');
+let v=u*r+f;
+out('electricOut',v,'<p class="muted">Before taxes or slab adjustments</p>');
+record('Electricity estimate',fmt(v));
+});
+on('percentBtn',()=>{
+let a=num('obtained'),b=num('total');
+if(b<=0)throw Error('Total must be greater than zero');
+let v=a/b*100;
+out('percentOut',v,'%');
+record('Percentage',fmt(v)+'%');
+});
 }
-if(state.tab==='convert'){setupUnits();$('#unitType').onchange=setupUnits;on('unitBtn',convertUnit);on('currencyBtn',currency)}
+
+if(state.tab==='convert'){
+setupUnits();
+$('#unitType').onchange=setupUnits;
+on('unitBtn',convertUnit);
+on('currencyBtn',currency);
+}
+
 if(state.tab==='extras'){
-on('voiceBtn',voice);on('ocrCalc',()=>{let v=calculate($('#ocrExpr').value);out('ocrResult',v);record($('#ocrExpr').value,fmt(v))});
-$('#photo').onchange=async e=>{let f=e.target.files[0];if(!f)return;$('#photoOut').textContent='Reading image…';try{if(!window.Tesseract){await loadScript('https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js')}let res=await Tesseract.recognize(f,'eng');let text=res.data.text.replace(/[^\d+\-*/().%×÷\s]/g,' ').replace(/\s+/g,' ').trim();$('#ocrExpr').value=text;$('#photoOut').textContent='Detected text loaded. Please verify it.'}catch(err){$('#photoOut').textContent='OCR failed. Check internet or type the expression manually.'}};
-$('#favList').innerHTML=state.favs.map((x,i)=>`<li>${esc(x)} <button data-fav="${i}">Use</button></li>`).join('')||'<p class="muted">No favorites saved.</p>';$('#favList').querySelectorAll('[data-fav]').forEach(b=>b.onclick=()=>{let x=state.favs[+b.dataset.fav];state.tab='basic';render();$('#display').value=x});
+on('voiceBtn',voice);
+on('ocrCalc',()=>{
+let v=calculate($('#ocrExpr').value);
+out('ocrResult',v);
+record($('#ocrExpr').value,fmt(v));
+});
+$('#photo').onchange=async e=>{
+let f=e.target.files[0];
+if(!f)return;
+$('#photoOut').textContent='Reading image…';
+try{
+if(!window.Tesseract)await loadScript('https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js');
+let res=await Tesseract.recognize(f,'eng');
+let text=res.data.text.replace(/[^\d+\-*/().%×÷\s]/g,' ').replace(/\s+/g,' ').trim();
+$('#ocrExpr').value=text;
+$('#photoOut').textContent='Detected text loaded. Please verify it.';
+}catch(err){
+$('#photoOut').textContent='OCR failed. Check internet or type the expression manually.';
 }
-if(state.tab==='history')on('clearHistory',()=>{if(confirm('Clear all history?')){state.history=[];save();render()}})
+};
+$('#favList').innerHTML=state.favs.map((x,i)=>`<li>${esc(x)} <button data-fav="${i}">Use</button></li>`).join('')||'<p class="muted">No favorites saved.</p>';
+$('#favList').querySelectorAll('[data-fav]').forEach(b=>b.onclick=()=>{
+let x=state.favs[+b.dataset.fav];
+state.tab='basic';render();$('#display').value=x;
+});
 }
-function gst(add){let a=num('gstAmt'),r=num('gstRate')/100,v=add?a*(1+r):a/(1+r);out('gstOut',v,`<p class="muted">GST amount: ${fmt(add?v-a:a-v)}</p>`);record(add?'Amount + GST':'Amount excluding GST',fmt(v))}
-const units={length:{m:1,km:1000,cm:.01,mm:.001,inch:.0254,ft:.3048,mile:1609.344},weight:{kg:1,g:.001,mg:.000001,lb:.45359237,oz:.0283495},area:{'m²':1,'km²':1e6,'ft²':.092903,'acre':4046.856},volume:{L:1,mL:.001,'m³':1000,gal:3.78541}};
-function setupUnits(){let t=$('#unitType').value,opts=t==='temp'?['C','F','K']:Object.keys(units[t]);$('#unitFrom').innerHTML=opts.map(x=>`<option>${x}</option>`).join('');$('#unitTo').innerHTML=opts.map(x=>`<option>${x}</option>`).join('');if(opts.length>1)$('#unitTo').selectedIndex=1}
-function convertUnit(){let v=num('unitVal'),t=$('#unitType').value,a=$('#unitFrom').value,b=$('#unitTo').value,x;if(t==='temp'){let c=a==='C'?v:a==='F'?(v-32)*5/9:v-273.15;x=b==='C'?c:b==='F'?c*9/5+32:c+273.15}else x=v*units[t][a]/units[t][b];out('unitOut',x,b);record(`${v} ${a} to ${b}`,fmt(x))}
-async function currency(){let v=num('moneyVal'),a=$('#currencyFrom').value,b=$('#currencyTo').value;$('#currencyOut').textContent='Fetching rate…';try{let r=await fetch(`https://open.er-api.com/v6/latest/${a}`);if(!r.ok)throw Error();let j=await r.json();if(!j.rates||!j.rates[b])throw Error();let x=v*j.rates[b];out('currencyOut',x,b);$('#currencyOut').innerHTML+=`<p class="muted small">Rate date: ${esc(j.time_last_update_utc||'')}</p>`;record(`Currency ${v} ${a} to ${b}`,fmt(x))}catch(e){$('#currencyOut').textContent='Live rate unavailable. Check internet and try again.'}}
-function speak(s){if(!('speechSynthesis'in window)){alert('Speech is not supported in this browser');return}speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(String(s)))}
-function voice(){let SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){alert('Voice recognition is not supported here. Try Chrome.');return}let r=new SR();r.lang=state.lang==='hi'?'hi-IN':'en-US';r.onresult=e=>{let s=e.results[0][0].transcript.toLowerCase().replace(/plus|जोड़ो|जोड़ना/g,'+').replace(/minus|घटाओ/g,'-').replace(/times|multiply|गुना/g,'*').replace(/divided by|divide|भाग/g,'/').replace(/[^0-9+\-*/().% ]/g,'');try{let v=calculate(s);$('#voiceOut').innerHTML=`<p>${esc(s)} = <b>${fmt(v)}</b></p>`;record('Voice: '+s,fmt(v))}catch(err){$('#voiceOut').textContent='Could not understand. Try saying numbers and plus/minus.'}};r.onerror=()=>$('#voiceOut').textContent='Microphone or speech recognition unavailable.';r.start()}
-function loadScript(src){return new Promise((resolve,reject)=>{let s=document.createElement('script');s.src=src;s.onload=resolve;s.onerror=reject;document.head.append(s)})}
-$('#themeBtn').onclick=()=>{state.theme=state.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=state.theme;localStorage.theme=state.theme};
-$('#langBtn').onclick=()=>{state.lang=state.lang==='en'?'hi':'en';$('#langBtn').textContent=state.lang==='en'?'हिंदी':'English';$('#headline').textContent=tr('All-in-One Smart Calculator','ऑल-इन-वन स्मार्ट कैलकुलेटर');$('#subhead').textContent=tr('Everyday maths, money tools and converters in one place.','रोज़मर्रा की गणना, पैसों के टूल और कन्वर्टर एक जगह।');render()};
-document.documentElement.dataset.theme=state.theme;$('#themeBtn').textContent=state.theme==='dark'?'☀':'☾';render();
-if('serviceWorker'in navigator&&location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
-</script></body></html>
+
+if(state.tab==='assistant'){
+on('aiSend',sendAI);
+on('aiStop',stopAI);
+on('newChat',newAIChat);
+on('aiClear',clearAI);
+on('aiMic',startAIMic);
+on('aiSpeakToggle',()=>{
+state.aiVoice=!state.aiVoice;
+$('#aiSpeakToggle').textContent=state.aiVoice?'🔊 Voice replies ON':'🔊 Voice replies OFF';
+});
+$('#aiInput').onkeydown=e=>{
+if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendAI()}
+};
+$('#aiMessages').querySelectorAll('[data-speak]').forEach(b=>{
+b.onclick=()=>speak(state.aiMessages[Number(b.dataset.speak)].content);
+});
+}
+
+if(state.tab==='history'){
+on('clearHistory',()=>{
+if(confirm('Clear all history?')){state.history=[];save();render()}
+});
+}
+}
+
+/* AI CHAT FUNCTIONS */
+function addAIMessage(role,content){
+state.aiMessages.push({role,content});
+state.aiMessages=state.aiMessages.slice(-100);
+save();
+}
+
+function showAIMessage(role,content){
+const box=$('#aiMessages');
+if(!box)return;
+const welcome=box.querySelector('.ai-welcome');
+if(welcome)welcome.remove();
+const div=document.createElement('div');
+div.className='ai-msg '+(role==='user'?'user':'bot');
+div.textContent=content;
+box.appendChild(div);
+box.scrollTop=box.scrollHeight;
+}
+
+async function sendAI(){
+const input=$('#aiInput');
+if(!input||state.aiBusy)return;
+const message=input.value.trim();
+if(!message)return;
+
+input.value='';
+addAIMessage('user',message);
+showAIMessage('user',message);
+setAIStatus('आपका सवाल भेजा जा रहा है...');
+state.aiBusy=true;
+$('#aiSend').disabled=true;
+$('#aiStop').disabled=false;
+
+const history=state.aiMessages.slice(-20).map(m=>({
+role:m.role,
+content:m.content
+}));
+
+try{
+state.aiController=new AbortController();
+const response=await fetch(AI_URL,{
+method:'POST',
+headers:{'Content-Type':'application/json'},
+body:JSON.stringify({messages:history}),
+signal:state.aiController.signal
+});
+
+const data=await response.json();
+if(!response.ok)throw new Error(data.error||'AI request failed.');
+
+const reply=data.reply||'माफ कीजिए, कोई जवाब नहीं मिला।';
+addAIMessage('model',reply);
+showAIMessage('model',reply);
+
+if(state.aiVoice)speak(reply);
+setAIStatus('जवाब मिल गया।');
+}catch(error){
+if(error.name==='AbortError'){
+setAIStatus('बातचीत रोक दी गई।');
+}else{
+setAIStatus('समस्या: '+(error.message||'कनेक्शन नहीं हुआ।'));
+showAIMessage('bot','माफ कीजिए, अभी जवाब नहीं मिल पाया। इंटरनेट और Worker कनेक्शन जाँचें।');
+}
+}finally{
+state.aiBusy=false;
+state.aiController=null;
+if($('#aiSend'))$('#aiSend').disabled=false;
+if($('#aiStop'))$('#aiStop').disabled=true;
+}
+}
+
+function stopAI(){
+if(state.aiController)state.aiController.abort();
+}
+
+function setAIStatus(message){
+const el=$('#aiStatus');
+if(el)el.textContent=message;
+}
+
+function newAIChat(){
+if(state.aiBusy)stopAI();
+state.aiMessages=[];
+save();
+render();
+}
+
+function clearAI(){
+if(!confirm('क्या आप पूरी AI चैट मिटाना चाहते हैं?'))return;
+state.aiMessages=[];
+save();
+render();
+}
+
+function startAIMic(){
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(!SR){
+setAIStatus('Voice recognition के लिए Chrome इस्तेमाल करें।');
+return;
+}
+if(state.aiRecognition){
+try{state.aiRecognition.stop()}catch(e){}
+state.aiRecognition=null;
+setAIStatus('माइक्रोफोन बंद किया गया।');
+return;
+}
+const r=new SR();
+state.aiRecognition=r;
+r.lang=state.lang==='hi'?'hi-IN':'en-IN';
+r.interimResults=false;
+r.maxAlternatives=1;
+setAIStatus('सुन रहा हूँ... बोलिए।');
+r.onresult=e=>{
+const text=e.results[0][0].transcript;
+const input=$('#aiInput');
+if(input)input.value=text;
+setAIStatus('आपका सवाल सुन लिया। Send दबाएँ।');
+};
+r.onerror=()=>setAIStatus('माइक्रोफोन में समस्या है।');
+r.onend=()=>{state.aiRecognition=null};
+r.start();
+}
+
+function gst(add){
+let a=num('gstAmt'),r=num('gstRate')/100,v=add?a*(1+r):a/(1+r);
+out('gstOut',v,`<p class="muted">GST amount: ${fmt(add?v-a:a-v)}</p>`);
+record(add?'Amount + GST':'Amount excluding GST',fmt(v));
+}
+
+const units={
+length:{m:1,km:1000,cm:.01,mm:.001,inch:.0254,ft:.3048,mile:1609.344},
+weight:{kg:1,g:.001,mg:.000001,lb:.45359237,oz:.0283495},
+area:{'m²':1,'km²':1e6,'ft²':.092903,acre:4046.856},
+volume:{L:1,mL:.001,'m³':1000,gal:3.78541}
+};
+
+function setupUnits(){
+let t=$('#unitType').value;
+let opts=t==='temp'?['C','F','K']:Object.keys(units[t]);
+$('#unitFrom').innerHTML=opts.map(x=>`<option>${x}</option>`).join('');
+$('#unitTo').innerHTML=opts.map(x=>`<option>${x}</option>`).join('');
+if(opts.length>1)$('#unitTo').selectedIndex=1;
+}
+
+function convertUnit(){
+let v=num('unitVal'),t=$('#unitType').value,a=$('#unitFrom').value,b=$('#unitTo').value,x;
+if(t==='temp'){
+let c=a==='C'?v:a==='F'?(v-32)*5/9:v-273.15;
+x=b==='C'?c:b==='F'?c*9/5+32:c+273.15;
+}else x=v*units[t][a]/units[t][b];
+out('unitOut',x,b);
+record(`${v} ${a} to ${b}`,fmt(x));
+}
+
+async function currency(){
+let v=num('moneyVal'),a=$('#currencyFrom').value,b=$('#currencyTo').value;
+$('#currencyOut').textContent='Fetching rate…';
+try{
+let r=await fetch(`https://open.er-api.com/v6/latest/${a}`);
+if(!r.ok)throw Error();
+let j=await r.json();
+if(!j.rates||!j.rates[b])throw Error();
+let x=v*j.rates[b];
+out('currencyOut',x,b);
+$('#currencyOut').innerHTML+=`<p class="muted small">Rate date: ${esc(j.time_last_update_utc||'')}</p>`;
+record(`Currency ${v} ${a} to ${b}`,fmt(x));
+}catch(e){
+$('#currencyOut').textContent='Live rate unavailable. Check internet and try again.';
+}
+}
+
+function speak(s){
+if(!('speechSynthesis'in window)){alert('Speech is not supported in this browser');return}
+speechSynthesis.cancel();
+const utterance=new SpeechSynthesisUtterance(String(s));
+utterance.lang=state.lang==='hi'?'hi-IN':'en-IN';
+speechSynthesis.speak(utterance);
+}
+
+function voice(){
+let SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(!SR){alert('Voice recognition is not supported here. Try Chrome.');return}
+let r=new SR();
+r.lang=state.lang==='hi'?'hi-IN':'en-US';
+r.onresult=e=>{
+let s=e.results[0][0].transcript.toLowerCase()
+.replace(/plus|जोड़ो|जोड़ना/g,'+')
+.replace(/minus|घटाओ/g,'-')
+.replace(/times|multiply|गुना/g,'*')
+.replace(/divided by|divide|भाग/g,'/')
+.replace(/[^0-9+\-*/().% ]/g,'');
+try{
+let v=calculate(s);
+$('#voiceOut').innerHTML=`<p>${esc(s)} = <b>${fmt(v)}</b></p>`;
+record('Voice: '+s,fmt(v));
+}catch(err){
+$('#voiceOut').textContent='Could not understand. Try saying numbers and plus/minus.';
+}
+};
+r.onerror=()=>$('#voiceOut').textContent='Microphone or speech recognition unavailable.';
+r.start();
+}
+
+function loadScript(src){
+return new Promise((resolve,reject)=>{
+let s=document.createElement('script');
+s.src=src;s.onload=resolve;s.onerror=reject;
+document.head.append(s);
+});
+}
+
+$('#themeBtn').onclick=()=>{
+state.theme=state.theme==='dark'?'light':'dark';
+document.documentElement.dataset.theme=state.theme;
+localStorage.theme=state.theme;
+};
+
+$('#langBtn').onclick=()=>{
+state.lang=state.lang==='en'?'hi':'en';
+$('#langBtn').textContent=state.lang==='en'?'हिंदी':'English';
+$('#headline').textContent=tr('All-in-One Smart Calculator','ऑल-इन-वन स्मार्ट कैलकुलेटर');
+$('#subhead').textContent=tr('Everyday maths, money tools and converters in one place.','रोज़मर्रा की गणना, पैसों के टूल और कन्वर्टर एक जगह।');
+render();
+};
+
+document.documentElement.dataset.theme=state.theme;
+$('#themeBtn').textContent=state.theme==='dark'?'☀':'☾';
+render();
+
+if('serviceWorker'in navigator&&location.protocol.startsWith('http')){
+window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+}
+</script>
+</body>
+</html>
